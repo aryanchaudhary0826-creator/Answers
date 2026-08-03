@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>A Little Surprise ❤️</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+
+body{
+
+height:100vh;
+overflow:hidden;
+
+background:
+linear-gradient(
+180deg,
+#050014,
+#22002f,
+#090015
+);
+
+color:white;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+
+/* Stars */
+
+.star{
+
+position:absolute;
+
+width:3px;
+height:3px;
+
+background:white;
+
+border-radius:50%;
+
+animation:blink 3s infinite;
+
+z-index:0;
+
+}
+
+
+@keyframes blink{
+
+50%{
+opacity:.2;
+}
+
+}
+
+
+
+/* Floating hearts */
+
+.heart{
+
+position:absolute;
+
+bottom:-30px;
+
+color:#ff5c9a;
+
+font-size:25px;
+
+animation:float 8s linear infinite;
+
+z-index:0;
+
+}
+
+
+@keyframes float{
+
+to{
+
+transform:translateY(-110vh);
+
+opacity:0;
+
+}
+
+}
+
+
+
+/* Cards */
+
+.card{
+
+position:relative;
+
+z-index:2;
+
+width:90%;
+
+max-width:550px;
+
+max-height:85vh;
+
+overflow-y:auto;
+
+padding:35px 25px;
+
+text-align:center;
+
+background:
+
+rgba(255,255,255,.1);
+
+backdrop-filter:blur(15px);
+
+border-radius:25px;
+
+box-shadow:
+
+0 0 40px #ff4d88;
+
+}
+
+
+
+h1{
+
+font-size:40px;
+
+color:#ff9fc2;
+
+}
+
+
+p{
+
+margin-top:20px;
+
+font-size:19px;
+
+line-height:1.7;
+
+}
+
+
+
+button{
+
+margin-top:25px;
+
+padding:14px 35px;
+
+border:none;
+
+border-radius:40px;
+
+font-size:18px;
+
+cursor:pointer;
+
+background:#ff4d88;
+
+color:white;
+
+box-shadow:
+
+0 0 20px #ff4d88;
+
+transition:.3s;
+
+}
+
+
+button:hover{
+
+transform:scale(1.08);
+
+}
+
+
+
+/* Hidden sections */
+
+#envelope,
+#letter,
+#heartScreen,
+#question{
+
+display:none;
+
+}
+
+
+
+/* Envelope */
+
+#envelope{
+
+font-size:35px;
+
+cursor:pointer;
+
+background:#ff4d88;
+
+}
+
+
+
+/* Need time */
+
+#no{
+
+background:white;
+
+color:#ff4d88;
+
+position:absolute;
+
+}
+
+
+
+/* Mobile */
+
+@media(max-width:600px){
+
+h1{
+
+font-size:32px;
+
+}
+
+
+p{
+
+font-size:17px;
+
+}
+
+
+.card{
+
+padding:25px 18px;
+
+}
+
+
+button{
+
+font-size:16px;
+
+padding:13px 28px;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<div class="card" id="home">
+
+<h1>
+Hey ❤️
+</h1>
+
+
+<p>
+
+I made something special for you...
+
+<br>
+
+A little piece of my heart written in code ✨
+
+</p>
+
+
+<button onclick="start()">
+
+Start ❤️
+
+</button>
+
+
+</div>
+
+
+
+<div class="card" id="envelope" onclick="openLetter()">
+
+💌
+
+<br>
+
+Open My Letter
+
+</div>
+
+
+
+
+<div class="card" id="letter">
+
+<h1>
+For You ❤️
+</h1>
+
+
+<p id="typing"></p>
+
+
+<button id="continue" style="display:none" onclick="showHeartScreen()">
+
+Continue ✨
+
+</button>
+
+
+</div>
+
+
+
+
+<div class="card" id="heartScreen">
+
+
+<h1>
+Wait... ❤️
+</h1>
+
+
+<p>
+
+I think you also want to know
+what is hidden inside my heart...
+
+<br><br>
+
+That's why you came this far.
+
+<br><br>
+
+Are you ready to see what I truly feel? ✨
+
+</p>
+
+
+<button onclick="showQuestion()">
+
+I'm Ready ❤️
+
+</button>
+
+
+</div>
+<div class="card" id="question">
+
+<h1>
+Will you be mine? ❤️
+</h1>
+
+
+<p>
+
+I don't need a perfect answer...
+
+<br>
+
+I just wanted you to know
+how special you are to me.
+
+</p>
+
+
+<button onclick="yes()">
+
+YES ❤️
+
+</button>
+
+
+<button id="no">
+
+Need Time 🌸
+
+</button>
+
+
+</div>
+
+
+
+
+<script>
+
+
+// Create stars
+
+for(let i=0;i<100;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"%";
+
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDelay=Math.random()*3+"s";
+
+document.body.appendChild(star);
+
+}
+
+
+
+
+// Create hearts
+
+for(let i=0;i<35;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.fontSize=
+(15+Math.random()*30)+"px";
+
+
+heart.style.animationDelay=
+Math.random()*8+"s";
+
+
+document.body.appendChild(heart);
+
+}
+
+
+
+
+
+function start(){
+
+document.getElementById("home").style.display="none";
+
+document.getElementById("envelope").style.display="block";
+
+}
+
+
+
+
+
+let message =
+
+`If you are reading this...
+
+I want you to know that this little page
+is not just made with code...
+
+It is made with feelings.
+
+Sometimes one person comes into our life
+and slowly becomes someone truly special.
+
+Someone whose smile can make a normal day better.
+Someone whose presence feels like a little bit of happiness.
+
+You became that person for me.
+
+I don't know how to perfectly explain
+what I feel in my heart...
+
+But I know that talking to you,
+thinking about you,
+and seeing you happy
+has become something I genuinely care about.
+
+I created this little surprise because
+a simple message could never carry
+everything I wanted to say.
+
+Every animation, every heart,
+and every line of code
+was made with one wish...
+
+To bring a smile to your face.
+
+Thank you for being the amazing person you are.
+
+No matter what happens,
+I hope you always know that
+you are appreciated,
+you are special,
+and you mean a lot.
+
+❤️`;
+
+
+
+let index=0;
+
+
+
+
+function openLetter(){
+
+document.getElementById("envelope").style.display="none";
+
+document.getElementById("letter").style.display="block";
+
+
+let typing=setInterval(()=>{
+
+
+document.getElementById("typing").innerHTML += message[index];
+
+index++;
+
+
+if(index>=message.length){
+
+clearInterval(typing);
+
+document.getElementById("continue").style.display="inline-block";
+
+}
+
+
+},50);
+
+
+}
+
+
+
+
+function showHeartScreen(){
+
+document.getElementById("letter").style.display="none";
+
+document.getElementById("heartScreen").style.display="block";
+
+}
+
+
+
+
+
+function showQuestion(){
+
+document.getElementById("heartScreen").style.display="none";
+
+document.getElementById("question").style.display="block";
+
+}// Moving Need Time button
+
+let no=document.getElementById("no");
+
+
+no.addEventListener("mouseover",moveNo);
+
+no.addEventListener("touchstart",moveNo);
+
+
+function moveNo(){
+
+let x=Math.random()*70;
+
+let y=Math.random()*70;
+
+
+no.style.left=x+"%";
+
+no.style.top=y+"%";
+
+}
+
+
+
+
+
+// YES celebration 🎉❤️
+
+function yes(){
+
+
+document.body.innerHTML=`
+
+<div class="celebrate">
+
+<div class="finalMessage">
+
+<h1>
+🎉❤️
+</h1>
+
+
+<h1>
+You made my heart so happy ❤️
+</h1>
+
+
+<p>
+Thank you for becoming a beautiful part of my story ✨
+</p>
+
+
+</div>
+
+</div>
+
+
+
+<style>
+
+
+.celebrate{
+
+height:100vh;
+
+width:100%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:
+
+linear-gradient(
+180deg,
+#ff4d88,
+#25002f
+);
+
+overflow:hidden;
+
+text-align:center;
+
+color:white;
+
+}
+
+
+.finalMessage{
+
+padding:30px;
+
+animation:appear 1.5s ease;
+
+}
+
+
+@keyframes appear{
+
+
+from{
+
+transform:scale(0);
+
+opacity:0;
+
+}
+
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+
+}
+
+
+.burst{
+
+position:absolute;
+
+animation:burst 3s forwards;
+
+}
+
+
+
+@keyframes burst{
+
+
+from{
+
+transform:translate(0,0) scale(1);
+
+opacity:1;
+
+}
+
+
+to{
+
+transform:
+translate(
+calc(-200px + 400px * var(--x)),
+calc(-200px + 400px * var(--y))
+)
+scale(0);
+
+opacity:0;
+
+}
+
+
+}
+
+
+</style>
+
+`;
+
+
+
+// create explosion
+
+for(let i=0;i<120;i++){
+
+let item=document.createElement("div");
+
+item.className="burst";
+
+
+item.innerHTML=
+Math.random()>0.5 ? "❤️" : "🎉";
+
+
+item.style.left=
+Math.random()*100+"%";
+
+
+item.style.top=
+Math.random()*100+"%";
+
+
+item.style.fontSize=
+(20+Math.random()*35)+"px";
+
+
+item.style.setProperty(
+"--x",
+Math.random()
+);
+
+
+item.style.setProperty(
+"--y",
+Math.random()
+);
+
+
+document.body.appendChild(item);
+
+}
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
